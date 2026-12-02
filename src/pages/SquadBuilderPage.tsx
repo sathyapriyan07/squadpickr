@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { AuthModal } from '../components/AuthModal';
 import { PlayerAvatar } from '../components/PlayerAvatar';
-import { formatPlayerStyle, PlayerRoleStats } from '../components/PlayerRoleStats';
+import { formatPlayerStyle } from '../components/PlayerRoleStats';
 import { PlayerStatsModal } from '../components/PlayerStatsModal';
 import { RoleBadge } from '../components/RoleBadge';
 import { SetupBanner } from '../components/SetupBanner';
@@ -711,61 +711,58 @@ export function SquadBuilderPage() {
                 return (
                   <article
                     key={player.id}
-                    className={`nb-card-sm flex flex-col justify-between transition-colors ${
+                    className={`nb-card-sm flex flex-col transition-colors ${
                       isSelected ? 'bg-[#B6FF3B]' : 'bg-white'
                     }`}
                   >
-                    {/* Card Body */}
-                    <div className="px-2.5 sm:px-3 pt-2 pb-2 sm:pb-2.5 flex-1 flex flex-col justify-end">
-                      <div className="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-2.5">
-                        <div className="self-center sm:self-end">
-                          <PlayerAvatar
-                            name={player.name}
-                            imageUrl={player.image_url}
-                            accentHex={player.team?.color_hex ?? '#FFE500'}
-                            size="xl"
-                            bare
-                          />
+                    <div className="flex flex-col">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border-b-[3px] border-black">
+                        <PlayerAvatar
+                          name={player.name}
+                          imageUrl={player.image_url}
+                          accentHex={player.team?.color_hex ?? '#FFE500'}
+                          size="card"
+                          bare
+                        />
+                        <div className="absolute right-2 top-2">
+                          <RoleBadge role={player.role} size="xs" />
                         </div>
-                        <div className="min-w-0 w-full sm:flex-1 space-y-1 sm:self-center pb-1 sm:pb-1.5">
+                      </div>
+
+                      <div className="px-2.5 py-2 sm:px-3 sm:py-2.5">
+                        <div className="min-h-[4.5rem] space-y-1">
                           <Link
                             to={`/players/${player.id}`}
-                            className="block font-display text-xs sm:text-[15px] leading-tight text-black hover:underline truncate"
+                            className="block font-display text-[11px] sm:text-xs leading-tight text-black hover:underline truncate"
                           >
                             {player.name}
                           </Link>
                           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                            <RoleBadge role={player.role} size="sm" />
                             {player.is_overseas && (
-                              <span className="inline-flex items-center gap-0.5 border-2 border-black bg-[#FFE500] text-black px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase">
-                                <Globe className="w-2.5 h-2.5" />
+                              <span className="inline-flex items-center gap-0.5 border-2 border-black bg-[#FFE500] text-black px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase">
+                                <Globe className="w-2 h-2" />
                                 OS
                               </span>
                             )}
                             {isC && (
-                              <span className="border-2 border-black bg-[#FFE500] text-black px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase font-display tabular-nums">
+                              <span className="border-2 border-black bg-[#FFE500] text-black px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase font-display tabular-nums">
                                 C · 2X
                               </span>
                             )}
                             {isVC && (
-                              <span className="border-2 border-black bg-[#2F6BFF] text-white px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase font-display tabular-nums">
+                              <span className="border-2 border-black bg-[#2F6BFF] text-white px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase font-display tabular-nums">
                                 VC · 1.5X
                               </span>
                             )}
-                            <span className="text-[11px] sm:text-xs font-bold text-black/80 truncate">
+                            <span className="text-[9px] sm:text-[10px] font-bold text-black/80 truncate">
                               {player.nationality}
                             </span>
                           </div>
-                          <div className="text-[10px] sm:text-[11px] font-bold text-black/70 truncate">
+                          <div className="text-[9px] sm:text-[10px] font-bold text-black/70 truncate">
                             {formatPlayerStyle(player)}
                           </div>
                         </div>
                       </div>
-
-                      <PlayerRoleStats
-                        player={player}
-                        bgClass={isSelected ? 'bg-white' : 'bg-[#F4F0E6]'}
-                      />
                     </div>
 
                     {/* Card Footer Actions */}
@@ -778,16 +775,16 @@ export function SquadBuilderPage() {
                         type="button"
                         onClick={() => setStatsPlayer(player)}
                         aria-label={`View T20 stats for ${player.name}`}
-                        className="nb-btn-sm bg-white text-black px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
+                        className="nb-btn-sm bg-white text-black px-2 sm:px-3 py-1.5 text-[9px] sm:text-[10px] inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
                       >
-                        <BarChart3 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        <BarChart3 className="w-3 h-3" />
                         <span>Stats</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => togglePlayer(player)}
-                        className={`nb-btn-sm flex-1 px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs text-center whitespace-nowrap ${
+                        className={`nb-btn-sm flex-1 px-2 sm:px-3 py-1.5 text-[9px] sm:text-[10px] text-center whitespace-nowrap ${
                           isSelected
                             ? 'bg-black text-white'
                             : 'bg-[#FFE500] text-black'

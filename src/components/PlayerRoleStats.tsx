@@ -13,16 +13,9 @@ export function formatPlayerStyle(player: Player): string {
 interface PlayerRoleStatsProps {
   player: Player;
   bgClass?: string;
-  className?: string;
-  compact?: boolean;
 }
 
-export function PlayerRoleStats({
-  player,
-  bgClass = 'bg-[#F4F0E6]',
-  className = '',
-  compact = false,
-}: PlayerRoleStatsProps) {
+export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRoleStatsProps) {
   let items: Array<{ label: string; value: string | number }>;
 
   if (player.role === 'AR') {
@@ -55,22 +48,14 @@ export function PlayerRoleStats({
 
   return (
     <div
-      className={`grid ${gridCols} gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass} ${className}`}
+      className={`grid ${gridCols} gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass}`}
     >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <div
-            className={`font-bold uppercase text-black/65 truncate ${
-              compact ? 'text-[8px] sm:text-[9px]' : 'text-[9px] sm:text-[10px]'
-            }`}
-          >
+          <div className="text-[9px] sm:text-[10px] font-bold uppercase text-black/65 truncate">
             {item.label}
           </div>
-          <div
-            className={`font-display tabular-nums truncate ${
-              compact ? 'text-[10px] sm:text-[11px]' : 'text-xs sm:text-[13px]'
-            }`}
-          >
+          <div className="font-display text-xs sm:text-[13px] tabular-nums truncate">
             {item.value}
           </div>
         </div>

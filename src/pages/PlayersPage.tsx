@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownUp, ArrowRight, Globe, RefreshCw, Search, Users } from 'lucide-react';
 import { PlayerAvatar } from '../components/PlayerAvatar';
-import { formatPlayerStyle, PlayerRoleStats } from '../components/PlayerRoleStats';
+import { formatPlayerStyle } from '../components/PlayerRoleStats';
 import { RoleBadge } from '../components/RoleBadge';
 import { SetupBanner } from '../components/SetupBanner';
 import { useLeagues, usePlayers, useTeams } from '../hooks/useQueries';
@@ -288,10 +288,10 @@ export function PlayersPage() {
           {filteredPlayers.map((player) => (
             <article
               key={player.id}
-              className="nb-card bg-white flex flex-col justify-between"
+              className="nb-card bg-white flex flex-col"
             >
-              <div className="flex flex-1 flex-col">
-                <div className="aspect-[4/3] w-full overflow-hidden border-b-[3px] border-black">
+              <div className="flex flex-col">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b-[3px] border-black">
                   <PlayerAvatar
                     name={player.name}
                     imageUrl={player.image_url}
@@ -299,9 +299,12 @@ export function PlayersPage() {
                     size="card"
                     bare
                   />
+                  <div className="absolute right-2 top-2">
+                    <RoleBadge role={player.role} size="xs" />
+                  </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+                <div className="px-2.5 py-2 sm:px-3.5 sm:py-2.5">
                   <div className="min-h-[4.5rem] space-y-1">
                     <Link
                       to={`/players/${player.id}`}
@@ -310,7 +313,6 @@ export function PlayersPage() {
                       {player.name}
                     </Link>
                     <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                      <RoleBadge role={player.role} size="xs" />
                       {player.is_overseas && (
                         <span className="inline-flex items-center gap-0.5 border-2 border-black bg-[#FFE500] text-black px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase">
                           <Globe className="w-2 h-2" />
@@ -325,13 +327,6 @@ export function PlayersPage() {
                       {formatPlayerStyle(player)}
                     </div>
                   </div>
-
-                  {/* Role-Based T20 Career Stats */}
-                  <PlayerRoleStats
-                    player={player}
-                    compact
-                    className="min-h-[92px] sm:min-h-12"
-                  />
                 </div>
               </div>
 
