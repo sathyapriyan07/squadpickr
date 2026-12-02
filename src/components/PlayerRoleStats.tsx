@@ -14,12 +14,14 @@ interface PlayerRoleStatsProps {
   player: Player;
   bgClass?: string;
   className?: string;
+  compact?: boolean;
 }
 
 export function PlayerRoleStats({
   player,
   bgClass = 'bg-[#F4F0E6]',
   className = '',
+  compact = false,
 }: PlayerRoleStatsProps) {
   let items: Array<{ label: string; value: string | number }>;
 
@@ -57,10 +59,18 @@ export function PlayerRoleStats({
     >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <div className="text-[9px] sm:text-[10px] font-bold uppercase text-black/65 truncate">
+          <div
+            className={`font-bold uppercase text-black/65 truncate ${
+              compact ? 'text-[8px] sm:text-[9px]' : 'text-[9px] sm:text-[10px]'
+            }`}
+          >
             {item.label}
           </div>
-          <div className="font-display text-xs sm:text-[13px] tabular-nums truncate">
+          <div
+            className={`font-display tabular-nums truncate ${
+              compact ? 'text-[10px] sm:text-[11px]' : 'text-xs sm:text-[13px]'
+            }`}
+          >
             {item.value}
           </div>
         </div>
