@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Mona Sans", sans-serif;
+  --font-sans: "Mona Sans", sans-serif;
+  --font-mono: "Mona Sans", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f4f0e6;
+    color: #000000;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    border-radius: 0px !important;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .nb-card {
+    background-color: #ffffff;
+    border: 3px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+  }
+
+  .nb-card-sm {
+    background-color: #ffffff;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+  }
+
+  .nb-btn {
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px #000000;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+    cursor: pointer;
+  }
+
+  .nb-btn:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #000000;
+  }
+
+  .nb-btn:active:not(:disabled) {
+    transform: translate(5px, 5px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  .nb-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .nb-btn-sm {
+    border: 3px solid #000000;
+    box-shadow: 3px 3px 0px #000000;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform 100ms ease, box-shadow 100ms ease;
+    cursor: pointer;
+  }
+
+  .nb-btn-sm:hover:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px #000000;
+  }
+
+  .nb-btn-sm:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  .nb-btn-sm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nb-input {
+    border: 3px solid #000000;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 0px #000000;
+    outline: none;
+    transition: box-shadow 100ms ease, transform 100ms ease;
+  }
+
+  .nb-input:focus {
+    box-shadow: 5px 5px 0px #000000;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-btn,
+  .nb-btn-sm,
+  .nb-input {
+    transition: none;
+  }
+}
