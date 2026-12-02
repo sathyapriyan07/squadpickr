@@ -290,19 +290,19 @@ export function PlayersPage() {
               key={player.id}
               className="nb-card bg-white flex flex-col justify-between"
             >
-              {/* Card Body */}
-              <div className="px-2.5 sm:px-3.5 pt-2 pb-2 sm:pb-2.5 flex-1 flex flex-col justify-end">
-                <div className="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-2.5">
-                  <div className="self-center sm:self-end">
-                    <PlayerAvatar
-                      name={player.name}
-                      imageUrl={player.image_url}
-                      accentHex={player.team?.color_hex ?? '#FFE500'}
-                      size="xl"
-                      bare
-                    />
-                  </div>
-                  <div className="min-w-0 w-full sm:flex-1 space-y-1 sm:self-center pb-1 sm:pb-1.5">
+              <div className="flex flex-1 flex-col">
+                <div className="aspect-[4/3] w-full overflow-hidden border-b-[3px] border-black bg-[#061743]">
+                  <PlayerAvatar
+                    name={player.name}
+                    imageUrl={player.image_url}
+                    accentHex={player.team?.color_hex ?? '#FFE500'}
+                    size="card"
+                    bare
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+                  <div className="min-h-[4.5rem] space-y-1">
                     <Link
                       to={`/players/${player.id}`}
                       className="block font-display text-xs sm:text-[15px] leading-tight text-black hover:underline truncate"
@@ -325,10 +325,13 @@ export function PlayersPage() {
                       {formatPlayerStyle(player)}
                     </div>
                   </div>
-                </div>
 
-                {/* Role-Based T20 Career Stats */}
-                <PlayerRoleStats player={player} />
+                  {/* Role-Based T20 Career Stats */}
+                  <PlayerRoleStats
+                    player={player}
+                    className="min-h-[92px] sm:min-h-12"
+                  />
+                </div>
               </div>
 
               {/* Card Footer */}

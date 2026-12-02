@@ -13,9 +13,14 @@ export function formatPlayerStyle(player: Player): string {
 interface PlayerRoleStatsProps {
   player: Player;
   bgClass?: string;
+  className?: string;
 }
 
-export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRoleStatsProps) {
+export function PlayerRoleStats({
+  player,
+  bgClass = 'bg-[#F4F0E6]',
+  className = '',
+}: PlayerRoleStatsProps) {
   let items: Array<{ label: string; value: string | number }>;
 
   if (player.role === 'AR') {
@@ -48,7 +53,7 @@ export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRole
 
   return (
     <div
-      className={`grid ${gridCols} gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass}`}
+      className={`grid ${gridCols} gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass} ${className}`}
     >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">

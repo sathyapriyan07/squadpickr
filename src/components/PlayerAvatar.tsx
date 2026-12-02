@@ -5,7 +5,7 @@ interface PlayerAvatarProps {
   name: string;
   imageUrl?: string | null;
   accentHex?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'card';
   bare?: boolean;
 }
 
@@ -33,6 +33,8 @@ export function PlayerAvatar({
       ? 'w-14 h-14 text-base'
       : size === 'xl'
       ? 'w-16 h-16 sm:w-20 sm:h-20 text-base sm:text-lg'
+      : size === 'card'
+      ? 'w-full h-full text-2xl'
       : 'w-11 h-11 text-sm';
 
   if (safeSrc && !failed) {
@@ -43,7 +45,9 @@ export function PlayerAvatar({
           alt={name}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className={`${dims} shrink-0 object-contain object-bottom select-none`}
+          className={`${
+            size === 'card' ? 'w-full h-full' : dims
+          } shrink-0 object-contain object-bottom select-none`}
         />
       );
     }
@@ -66,7 +70,11 @@ export function PlayerAvatar({
   return (
     <div
       className={`${
-        bare ? 'w-12 h-12 sm:w-14 sm:h-14 mb-1 sm:mb-2 text-sm sm:text-base' : dims
+        bare
+          ? size === 'card'
+            ? 'w-full h-full text-2xl'
+            : 'w-12 h-12 sm:w-14 sm:h-14 mb-1 sm:mb-2 text-sm sm:text-base'
+          : dims
       } shrink-0 border-2 border-black flex items-center justify-center font-display text-black select-none`}
       style={{ backgroundColor: accentHex }}
       aria-label={name}
