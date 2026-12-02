@@ -305,7 +305,7 @@ export function PlayersPage() {
                 </div>
 
                 <div className="px-2.5 py-2 sm:px-3.5 sm:py-2.5">
-                  <div className="min-h-[4.5rem] space-y-1">
+                  <div className="space-y-1">
                     <Link
                       to={`/players/${player.id}`}
                       className="block font-display text-[11px] sm:text-xs leading-tight text-black hover:underline truncate"
@@ -327,7 +327,9 @@ export function PlayersPage() {
                       {formatPlayerStyle(player)}
                     </div>
                   </div>
-                  <PlayerRoleStats player={player} />
+                  <div className="mt-1.5">
+                    <PlayerRoleStats player={player} />
+                  </div>
                 </div>
               </div>
 

@@ -48,7 +48,7 @@ export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRole
           <div className="text-[9px] sm:text-[10px] font-bold uppercase text-black/65 truncate">
             {item.label}
           </div>
-          <div className="font-display text-xs sm:text-[13px] tabular-nums truncate">
+          <div className="text-xs sm:text-[13px] truncate">
             {item.value}
           </div>
         </div>

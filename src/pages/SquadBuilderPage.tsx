@@ -730,7 +730,7 @@ export function SquadBuilderPage() {
                       </div>
 
                       <div className="px-2.5 py-2 sm:px-3 sm:py-2.5">
-                        <div className="min-h-[4.5rem] space-y-1">
+                        <div className="space-y-1">
                           <Link
                             to={`/players/${player.id}`}
                             className="block font-display text-[11px] sm:text-xs leading-tight text-black hover:underline truncate"
@@ -762,10 +762,12 @@ export function SquadBuilderPage() {
                             {formatPlayerStyle(player)}
                           </div>
                         </div>
-                        <PlayerRoleStats
-                          player={player}
-                          bgClass={isSelected ? 'bg-white' : 'bg-[#F4F0E6]'}
-                        />
+                        <div className="mt-1.5">
+                          <PlayerRoleStats
+                            player={player}
+                            bgClass={isSelected ? 'bg-white' : 'bg-[#F4F0E6]'}
+                          />
+                        </div>
                       </div>
                     </div>
 
