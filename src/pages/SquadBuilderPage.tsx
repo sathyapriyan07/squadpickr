@@ -7,7 +7,6 @@ import {
   Check,
   CheckCircle2,
   Crown,
-  Globe,
   RotateCcw,
   Save,
   Search,
@@ -738,12 +737,6 @@ export function SquadBuilderPage() {
                             {player.name}
                           </Link>
                           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                            {player.is_overseas && (
-                              <span className="inline-flex items-center gap-0.5 border-2 border-black bg-[#FFE500] text-black px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase">
-                                <Globe className="w-2 h-2" />
-                                OS
-                              </span>
-                            )}
                             {isC && (
                               <span className="border-2 border-black bg-[#FFE500] text-black px-0.5 sm:px-1 py-0.5 text-[8px] sm:text-[9px] font-bold uppercase font-display tabular-nums">
                                 C · 2X
