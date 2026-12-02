@@ -23,12 +23,12 @@ export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRole
       { label: 'RUNS', value: player.t20_runs },
       { label: 'SR', value: player.t20_strike_rate.toFixed(2) },
       { label: 'WKTS', value: player.t20_wickets },
-      { label: 'ECON', value: player.t20_economy.toFixed(2) },
     ];
   } else if (player.role === 'BOWL') {
     items = [
       { label: 'WKTS', value: player.t20_wickets },
       { label: 'ECON', value: player.t20_economy.toFixed(2) },
+      { label: 'BOWL AVG', value: player.t20_bowling_avg.toFixed(2) },
     ];
   } else {
     // BAT or WK
@@ -39,16 +39,9 @@ export function PlayerRoleStats({ player, bgClass = 'bg-[#F4F0E6]' }: PlayerRole
     ];
   }
 
-  const gridCols =
-    items.length === 4
-      ? 'grid-cols-2 sm:grid-cols-4'
-      : items.length === 2
-      ? 'grid-cols-2'
-      : 'grid-cols-3';
-
   return (
     <div
-      className={`grid ${gridCols} gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass}`}
+      className={`grid grid-cols-3 gap-1 sm:gap-1.5 border-2 border-black px-1.5 sm:px-2 py-1.5 text-center ${bgClass}`}
     >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownUp, ArrowRight, Globe, RefreshCw, Search, Users } from 'lucide-react';
 import { PlayerAvatar } from '../components/PlayerAvatar';
-import { formatPlayerStyle } from '../components/PlayerRoleStats';
+import { formatPlayerStyle, PlayerRoleStats } from '../components/PlayerRoleStats';
 import { RoleBadge } from '../components/RoleBadge';
 import { SetupBanner } from '../components/SetupBanner';
 import { useLeagues, usePlayers, useTeams } from '../hooks/useQueries';
@@ -327,6 +327,7 @@ export function PlayersPage() {
                       {formatPlayerStyle(player)}
                     </div>
                   </div>
+                  <PlayerRoleStats player={player} />
                 </div>
               </div>
 

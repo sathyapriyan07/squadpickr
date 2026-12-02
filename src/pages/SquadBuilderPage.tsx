@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { AuthModal } from '../components/AuthModal';
 import { PlayerAvatar } from '../components/PlayerAvatar';
-import { formatPlayerStyle } from '../components/PlayerRoleStats';
+import { formatPlayerStyle, PlayerRoleStats } from '../components/PlayerRoleStats';
 import { PlayerStatsModal } from '../components/PlayerStatsModal';
 import { RoleBadge } from '../components/RoleBadge';
 import { SetupBanner } from '../components/SetupBanner';
@@ -762,6 +762,10 @@ export function SquadBuilderPage() {
                             {formatPlayerStyle(player)}
                           </div>
                         </div>
+                        <PlayerRoleStats
+                          player={player}
+                          bgClass={isSelected ? 'bg-white' : 'bg-[#F4F0E6]'}
+                        />
                       </div>
                     </div>
 
